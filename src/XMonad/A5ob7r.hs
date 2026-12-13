@@ -12,7 +12,7 @@ import XMonad.Hooks.EwmhDesktops (ewmh)
 import XMonad.Hooks.ManageHelpers (isInProperty)
 import XMonad.Hooks.Rescreen (RescreenConfig (..), rescreenHook)
 import XMonad.Hooks.Script (execScriptHook)
-import XMonad.Hooks.StatusBar (StatusBarConfig, defToggleStrutsKey, statusBarProp, withEasySB)
+import XMonad.Hooks.StatusBar (StatusBarConfig, defToggleStrutsKey, statusBarProp, withEasySB, xmonadPropLog')
 import XMonad.Hooks.StatusBar.PP (PP (..), wrap, xmobarBorder, xmobarColor, xmobarPP)
 import XMonad.Layout.FocusTracking (focusTracking)
 import XMonad.Layout.IfMax (IfMax (IfMax))
@@ -68,13 +68,16 @@ myxmonad = do
           ((mask, xK_x), withFocused unstick),
           ((mask, xK_f), selectWindow def >>= (`whenJust` windows . W.focusWindow)),
           ((mask, xK_j), focusDownWithFloatSkipping),
-          ((mask, xK_k), focusUpWithFloatSkipping)
+          ((mask, xK_k), focusUpWithFloatSkipping),
+          -- Do not reset the property here to prevent too early reseting the value by async restarting.
+          ((mask, xK_q), logXmonadRestarting >> spawn "xmonad --recompile; xmonad --restart")
         ]
 
 myStartupHook :: X ()
 myStartupHook = do
   setDefaultCursor xC_left_ptr
   execScriptHook "wallpaper"
+  logXmonadRestarted -- Initialize or reset the propeety.
 
 myRescreenConfig :: RescreenConfig
 myRescreenConfig = def {afterRescreenHook, randrChangeHook}
@@ -141,6 +144,17 @@ myXPConfig =
       searchPredicate = fuzzyMatch,
       sorter = fuzzySort
     }
+
+logXmonadRestarting :: X ()
+logXmonadRestarting = xmonadRestartPropLog (xmobarUnderline (yellow colorscheme) "!Restarting Xmonad!")
+
+logXmonadRestarted :: X ()
+logXmonadRestarted = xmonadRestartPropLog ""
+
+xmonadRestartPropLog :: String -> X ()
+xmonadRestartPropLog = xmonadPropLog' prop
+  where
+    prop = "_XMONAD_RESTART_LOG"
 
 xmobarColorWithDefaultBg :: String -> String -> String
 xmobarColorWithDefaultBg fg = xmobarColor fg $ background colorscheme
