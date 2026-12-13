@@ -111,16 +111,16 @@ mySB =
     return
       xmobarPP
         { ppSep = "  ",
-          ppCurrent = xmobarUnderline (yellow colorscheme) . xmobarColor' (yellow colorscheme) . wrap "[" "]",
+          ppCurrent = xmobarUnderline (yellow colorscheme) . xmobarColorWithDefaultBg (yellow colorscheme) . wrap "[" "]",
           ppVisible = xmobarUnderline (yellow colorscheme) . wrap "(" ")",
           ppHidden = xmobarUnderline (yellow colorscheme),
-          ppUrgent = xmobarUnderline (yellow colorscheme) . xmobarColor' (red colorscheme),
+          ppUrgent = xmobarUnderline (yellow colorscheme) . xmobarColorWithDefaultBg (red colorscheme),
           ppWsSep = " ",
           ppLayout = xmobarUnderline (yellow colorscheme),
-          ppTitle = xmobarUnderline (yellow colorscheme) . xmobarColor' (foreground colorscheme)
+          ppTitle = xmobarUnderline (yellow colorscheme) . xmobarColorWithDefaultBg (foreground colorscheme)
         }
   where
-    xmobarColor' fg = xmobarColor fg $ background colorscheme
+    xmobarColorWithDefaultBg fg = xmobarColor fg $ background colorscheme
     xmobarUnderline color = xmobarBorder "Bottom" color xmobarUnderlineThickness
     xmobarUnderlineThickness = 4 -- pixels
 
