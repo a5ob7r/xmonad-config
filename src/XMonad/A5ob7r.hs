@@ -119,10 +119,6 @@ mySB =
           ppLayout = xmobarUnderline (yellow colorscheme),
           ppTitle = xmobarUnderline (yellow colorscheme) . xmobarColorWithDefaultBg (foreground colorscheme)
         }
-  where
-    xmobarColorWithDefaultBg fg = xmobarColor fg $ background colorscheme
-    xmobarUnderline color = xmobarBorder "Bottom" color xmobarUnderlineThickness
-    xmobarUnderlineThickness = 4 -- pixels
 
 colorscheme :: OceanicNext
 colorscheme = OceanicNext
@@ -145,3 +141,11 @@ myXPConfig =
       searchPredicate = fuzzyMatch,
       sorter = fuzzySort
     }
+
+xmobarColorWithDefaultBg :: String -> String -> String
+xmobarColorWithDefaultBg fg = xmobarColor fg $ background colorscheme
+
+xmobarUnderline :: String -> String -> String
+xmobarUnderline color = xmobarBorder "Bottom" color xmobarUnderlineThickness
+  where
+    xmobarUnderlineThickness = 4 -- pixels
