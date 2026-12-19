@@ -8,7 +8,7 @@ workflows:
         - 'actions/checkout@v7.0.1'
         - 'haskell-actions/hlint-run@v2.4.10'
         - 'haskell-actions/hlint-setup@v2.4.10'
-        - 'haskell-actions/setup@v2.12.1'
+        - 'haskell-actions/setup@v2.13.0'
         - 'tfausak/cabal-gild-setup-action@v2'
         - 'tfausak/ormolu-setup-action@v1'
         - 'zizmorcore/zizmor-action@v0.9.2'
@@ -46,9 +46,9 @@ dependencies:
         commit: 'sha1-fe9cd1cd1af94a23900c06738e73f6ddb092966a'
         owner_id: 75048950
         repo_id: 692590623
-    'haskell-actions/setup@v2.12.1':
-        ref: 'v2.12.1'
-        commit: 'sha1-0f8e8c99d88aeb3fbfd523f1ef2c6f762d10d64d'
+    'haskell-actions/setup@v2.13.0':
+        ref: 'v2.13.0'
+        commit: 'sha1-32491538473d282b03c60123adbd44def9677079'
         owner_id: 75048950
         repo_id: 623796603
     'tfausak/cabal-gild-setup-action@v2':
